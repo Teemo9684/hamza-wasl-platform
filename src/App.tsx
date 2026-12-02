@@ -19,11 +19,10 @@ import { SmartUpdateProvider } from "@/components/SmartUpdateProvider";
 import { SchoolScheduleAlert } from "@/components/SchoolScheduleAlert";
 import { useSessionPersistence } from "@/hooks/useSessionPersistence";
 import SplashScreen from "@/components/SplashScreen";
-import Index from "./pages/Index";
+import ParentAuth from "./pages/ParentAuth";
+import ResetPassword from "./pages/ResetPassword";
 import Register from "./pages/Register";
-import RegisterParent from "./pages/RegisterParent";
 import RegisterTeacher from "./pages/RegisterTeacher";
-import LoginParent from "./pages/LoginParent";
 import LoginTeacher from "./pages/LoginTeacher";
 import LoginAdmin from "./pages/LoginAdmin";
 import DashboardAdmin from "./pages/DashboardAdmin";
@@ -58,13 +57,14 @@ const AnimatedRoutes = () => {
   
   return (
     <Routes location={location}>
-      <Route path="/" element={<PageTransition><Index /></PageTransition>} />
+      <Route path="/" element={<PageTransition><ParentAuth initialTab="login" /></PageTransition>} />
       <Route path="/register" element={<PageTransition><Register /></PageTransition>} />
-      <Route path="/register/parent" element={<PageTransition><RegisterParent /></PageTransition>} />
+      <Route path="/register/parent" element={<PageTransition><ParentAuth initialTab="register" /></PageTransition>} />
       <Route path="/register/teacher" element={<PageTransition><RegisterTeacher /></PageTransition>} />
-      <Route path="/login/parent" element={<PageTransition><LoginParent /></PageTransition>} />
+      <Route path="/login/parent" element={<PageTransition><ParentAuth initialTab="login" /></PageTransition>} />
       <Route path="/login/teacher" element={<PageTransition><LoginTeacher /></PageTransition>} />
       <Route path="/login/admin" element={<PageTransition><LoginAdmin /></PageTransition>} />
+      <Route path="/reset-password" element={<PageTransition><ResetPassword /></PageTransition>} />
       
       {/* Parent Dashboard with shared layout */}
       <Route path="/dashboard/parent" element={<ProtectedRoute requiredRole="parent"><ParentDashboardLayout /></ProtectedRoute>}>

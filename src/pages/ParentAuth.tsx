@@ -1,0 +1,183 @@
+import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { AnimatePresence, motion } from "framer-motion";
+import { supabase } from "@/integrations/supabase/client";
+import { useAppVersion } from "@/hooks/useAppVersion";
+import { lightHaptic } from "@/utils/haptics";
+import { ParentLoginForm } from "@/components/auth/ParentLoginForm";
+import { ParentRegisterForm } from "@/components/auth/ParentRegisterForm";
+
+type AuthTab = "login" | "register";
+
+interface ParentAuthProps {
+  initialTab?: AuthTab;
+}
+
+const LOGO_SRC = "/assets/splash-logo.svg";
+
+const ParentAuth = ({ initialTab = "login" }: ParentAuthProps) => {
+  const navigate = useNavigate();
+  const { version } = useAppVersion();
+  const [activeTab, setActiveTab] = useState<AuthTab>(initialTab);
+  const [prefilledEmail, setPrefilledEmail] = useState<string | undefined>(undefined);
+
+  useEffect(() => {
+    setActiveTab(initialTab);
+  }, [initialTab]);
+
+  useEffect(() => {
+    let cancelled = false;
+
+    const checkActiveSession = async () => {
+      const { data: { user } } = await supabase.auth.getUser();
+      if (!user || cancelled) return;
+
+      const { data: profileData } = await supabase
+        .from("profiles")
+        .select("is_approved")
+        .eq("id", user.id)
+        .maybeSingle();
+
+      if (!profileData?.is_approved || cancelled) return;
+
+      const { data: roleData } = await supabase
+        .from("user_roles")
+        .select("role")
+        .eq("user_id", user.id)
+        .maybeSingle();
+
+      if (cancelled || !roleData) return;
+
+      if (roleData.role === "parent") {
+        navigate("/dashboard/parent", { replace: true });
+      } else if (roleData.role === "teacher") {
+        navigate("/dashboard/teacher", { replace: true });
+      } else if (roleData.role === "admin") {
+        navigate("/dashboard/admin", { replace: true });
+      }
+    };
+
+    checkActiveSession();
+    return () => {
+      cancelled = true;
+    };
+  }, [navigate]);
+
+  const handleTabChange = (tab: AuthTab) => {
+    if (tab === activeTab) return;
+    lightHaptic();
+    setActiveTab(tab);
+  };
+
+  const handleRegistered = (email: string) => {
+    setPrefilledEmail(email);
+    setActiveTab("login");
+  };
+
+  return (
+    <div className="min-h-dvh w-full flex flex-col md:items-center md:justify-center md:p-6 bg-background overflow-x-clip">
+      <div className="w-full flex-1 flex flex-col md:flex-none md:max-w-[440px] md:rounded-[2rem] md:overflow-hidden md:shadow-2xl md:border md:border-border/60 bg-card">
+        {/* Branded Native App Header */}
+        <header className="auth-hero-surface relative px-6 pt-6 pb-10 md:pt-8 md:pb-11 text-center overflow-hidden">
+          <div className="pointer-events-none absolute -top-16 -right-16 w-48 h-48 rounded-full bg-secondary/25 blur-3xl" />
+          <div className="pointer-events-none absolute -bottom-16 -left-16 w-48 h-48 rounded-full bg-accent/25 blur-3xl" />
+
+          <div className="relative z-10 flex flex-col items-center gap-2.5">
+            <div className="w-16 h-16 rounded-2xl bg-card/95 border border-auth-hero-foreground/30 flex items-center justify-center p-2 shadow-xl">
+              <img
+                src={LOGO_SRC}
+                alt="شعار همزة وصل"
+                className="w-full h-full object-contain"
+              />
+            </div>
+            <div className="space-y-0.5">
+              <h1 className="text-2xl font-extrabold font-cairo tracking-tight text-auth-hero-foreground">
+                همزة وصل
+              </h1>
+              <p className="text-xs sm:text-sm font-tajawal text-auth-hero-muted">
+                بوابة الأولياء لمتابعة المسار المدرسي للأبناء
+              </p>
+            </div>
+          </div>
+        </header>
+
+        {/* Overlapping Elevated Form Sheet */}
+        <main className="auth-sheet relative z-20 -mt-5 flex-1 rounded-t-[1.75rem] px-5 pt-5 pb-6 sm:px-7 flex flex-col justify-between">
+          <div className="space-y-5">
+            {/* Segmented Pill Tabs */}
+            <div
+              role="tablist"
+              aria-label="خيارات الدخول والتسجيل"
+              className="grid grid-cols-2 p-1 rounded-2xl bg-tab-track border border-border/50"
+            >
+              {(
+                [
+                  { id: "login" as const, label: "تسجيل الدخول" },
+                  { id: "register" as const, label: "حساب جديد" },
+                ]
+              ).map((tab) => {
+                const isActive = activeTab === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    onClick={() => handleTabChange(tab.id)}
+                    className={`relative h-11 rounded-xl font-cairo text-sm font-bold transition-colors z-10 ${
+                      isActive ? "text-primary" : "text-muted-foreground hover:text-foreground"
+                    }`}
+                  >
+                    {isActive && (
+                      <motion.span
+                        layoutId="parentAuthTabPill"
+                        transition={{ type: "spring", stiffness: 420, damping: 32 }}
+                        className="absolute inset-0 rounded-xl bg-tab-active shadow-sm -z-10"
+                      />
+                    )}
+                    {tab.label}
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Animated Form Content */}
+            <AnimatePresence mode="wait" initial={false}>
+              {activeTab === "login" ? (
+                <motion.div
+                  key="login-tab"
+                  role="tabpanel"
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -10 }}
+                  transition={{ duration: 0.2 }}
+                >
+                  <ParentLoginForm prefilledEmail={prefilledEmail} />
+                </motion.div>
+              ) : (
+                <motion.div
+                  key="register-tab"
+                  role="tabpanel"
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -10 }}
+                  transition={{ duration: 0.2 }}
+                >
+                  <ParentRegisterForm onRegistered={handleRegistered} />
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
+
+          <footer className="pt-6 text-center">
+            <p className="text-[11px] font-cairo text-muted-foreground/80">
+              المدرسة الابتدائية العربي التبسي {version ? `· الإصدار ${version}` : ""}
+            </p>
+          </footer>
+        </main>
+      </div>
+    </div>
+  );
+};
+
+export default ParentAuth;

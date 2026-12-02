@@ -19,20 +19,30 @@
     --popover-foreground: 222 47% 15%;
 
     /* Primary - Soft Purple */
-    --primary: 270 60% 60%;
+    --primary: 215 84% 46%;
     --primary-foreground: 0 0% 100%;
-    --primary-light: 270 55% 70%;
-    --primary-dark: 270 65% 50%;
+    --primary-light: 215 80% 56%;
+    --primary-dark: 218 86% 36%;
 
     /* Secondary - Soft Blue */
-    --secondary: 220 60% 65%;
+    --secondary: 196 76% 42%;
     --secondary-foreground: 0 0% 100%;
-    --secondary-light: 220 55% 75%;
-    --secondary-dark: 220 65% 55%;
+    --secondary-light: 196 70% 54%;
+    --secondary-dark: 198 80% 32%;
 
     /* Accent - Light Blue */
-    --accent: 210 70% 60%;
+    --accent: 210 78% 52%;
     --accent-foreground: 0 0% 100%;
+
+    --success: 158 68% 38%;
+    --success-foreground: 0 0% 100%;
+    --warning: 38 92% 48%;
+    --warning-foreground: 32 95% 15%;
+
+    --auth-hero-foreground: 0 0% 100%;
+    --auth-hero-muted: 210 45% 88%;
+    --tab-track: 214 32% 93%;
+    --tab-active: 0 0% 100%;
 
     --muted: 210 30% 96%;
     --muted-foreground: 210 10% 50%;
@@ -42,16 +52,18 @@
 
     --border: 210 20% 90%;
     --input: 210 20% 90%;
-    --ring: 200 95% 55%;
+    --ring: 215 84% 46%;
 
     --radius: 1rem;
 
-    /* Gradients - Soft Purple to Blue */
-    --gradient-primary: linear-gradient(135deg, hsl(270, 60%, 60%), hsl(220, 60%, 65%));
-    --gradient-secondary: linear-gradient(135deg, hsl(220, 60%, 65%), hsl(210, 70%, 60%));
-    --gradient-accent: linear-gradient(135deg, hsl(210, 70%, 60%), hsl(270, 55%, 70%));
-    --gradient-hero: linear-gradient(135deg, hsl(270, 60%, 60%) 0%, hsl(220, 60%, 65%) 50%, hsl(210, 70%, 60%) 100%);
+    /* Gradients - Sapphire & Teal Educational Identity */
+    --gradient-primary: linear-gradient(135deg, hsl(218, 86%, 44%), hsl(198, 78%, 42%));
+    --gradient-secondary: linear-gradient(135deg, hsl(198, 78%, 42%), hsl(215, 84%, 52%));
+    --gradient-accent: linear-gradient(135deg, hsl(210, 78%, 52%), hsl(196, 76%, 44%));
+    --gradient-hero: linear-gradient(135deg, hsl(222, 68%, 22%) 0%, hsl(215, 78%, 35%) 55%, hsl(196, 78%, 36%) 100%);
+    --gradient-auth-hero: linear-gradient(155deg, hsl(222, 70%, 20%) 0%, hsl(216, 78%, 34%) 58%, hsl(195, 76%, 36%) 100%);
     --gradient-overlay: linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.85));
+    --shadow-auth-sheet: 0 -10px 40px -12px hsl(222 65% 15% / 0.16), 0 18px 42px -18px hsl(222 65% 15% / 0.14);
     
     /* Glassmorphism */
     --glass-bg: rgba(255, 255, 255, 0.8);
@@ -73,14 +85,26 @@
     --popover: 222 47% 14%;
     --popover-foreground: 210 40% 98%;
 
-    --primary: 270 60% 55%;
+    --primary: 215 86% 56%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 220 60% 55%;
+    --secondary: 196 76% 48%;
     --secondary-foreground: 0 0% 100%;
 
     --accent: 210 70% 55%;
     --accent-foreground: 0 0% 100%;
+
+    --success: 158 64% 46%;
+    --success-foreground: 0 0% 100%;
+    --warning: 38 90% 55%;
+    --warning-foreground: 32 95% 12%;
+
+    --auth-hero-foreground: 0 0% 100%;
+    --auth-hero-muted: 210 38% 82%;
+    --tab-track: 220 32% 18%;
+    --tab-active: 222 38% 24%;
+    --gradient-auth-hero: linear-gradient(155deg, hsl(224, 58%, 12%) 0%, hsl(218, 66%, 22%) 58%, hsl(198, 64%, 24%) 100%);
+    --shadow-auth-sheet: 0 -12px 40px -10px hsl(222 80% 4% / 0.55);
 
     --muted: 217 33% 17%;
     --muted-foreground: 215 20% 65%;
@@ -1179,5 +1203,20 @@
   .independence .animated-gradient-bg {
     background: var(--gradient-hero);
     animation: none;
+  }
+
+  /* Modern Native Parent Auth Surfaces */
+  .auth-hero-surface {
+    background: var(--gradient-auth-hero);
+    color: hsl(var(--auth-hero-foreground));
+  }
+
+  .auth-sheet {
+    background: hsl(var(--card));
+    box-shadow: var(--shadow-auth-sheet);
+  }
+
+  .auth-input {
+    @apply h-12 rounded-2xl bg-muted/60 border border-border/80 font-cairo text-foreground placeholder:text-muted-foreground/70 transition-all duration-200 focus-visible:bg-card focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary/20 !ring-offset-0;
   }
 }

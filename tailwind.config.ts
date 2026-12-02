@@ -48,6 +48,18 @@ export default {
           DEFAULT: "hsl(var(--accent))",
           foreground: "hsl(var(--accent-foreground))",
         },
+        success: {
+          DEFAULT: "hsl(var(--success))",
+          foreground: "hsl(var(--success-foreground))",
+        },
+        warning: {
+          DEFAULT: "hsl(var(--warning))",
+          foreground: "hsl(var(--warning-foreground))",
+        },
+        "auth-hero-foreground": "hsl(var(--auth-hero-foreground))",
+        "auth-hero-muted": "hsl(var(--auth-hero-muted))",
+        "tab-track": "hsl(var(--tab-track))",
+        "tab-active": "hsl(var(--tab-active))",
         popover: {
           DEFAULT: "hsl(var(--popover))",
           foreground: "hsl(var(--popover-foreground))",
