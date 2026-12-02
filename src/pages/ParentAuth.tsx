@@ -13,8 +13,6 @@ interface ParentAuthProps {
   initialTab?: AuthTab;
 }
 
-const LOGO_SRC = "/assets/splash-logo.svg";
-
 const ParentAuth = ({ initialTab = "login" }: ParentAuthProps) => {
   const navigate = useNavigate();
   const { version } = useAppVersion();
@@ -82,22 +80,27 @@ const ParentAuth = ({ initialTab = "login" }: ParentAuthProps) => {
           <div className="pointer-events-none absolute -top-16 -right-16 w-48 h-48 rounded-full bg-secondary/25 blur-3xl" />
           <div className="pointer-events-none absolute -bottom-16 -left-16 w-48 h-48 rounded-full bg-accent/25 blur-3xl" />
 
-          <div className="relative z-10 flex flex-col items-center gap-2.5">
-            <div className="w-16 h-16 rounded-2xl bg-card/95 border border-auth-hero-foreground/30 flex items-center justify-center p-2 shadow-xl">
-              <img
-                src={LOGO_SRC}
-                alt="شعار همزة وصل"
-                className="w-full h-full object-contain"
-              />
+          <div className="relative z-10 flex flex-col items-center gap-2">
+            <div className="relative h-28 w-full flex items-center justify-center">
+              {/* همزة وصل */}
+              <div className="absolute inset-0 flex flex-col items-center justify-center magic-rotate-1">
+                <h1 className="text-5xl font-bold font-ruqaa leading-[0.95] text-auth-hero-foreground drop-shadow-sm">
+                  <div>همزة</div>
+                  <div>وصل</div>
+                </h1>
+              </div>
+
+              {/* العربي التبسي */}
+              <div className="absolute inset-0 flex flex-col items-center justify-center magic-rotate-2" aria-hidden="true">
+                <div className="text-5xl font-bold font-ruqaa leading-[0.95] text-auth-hero-foreground drop-shadow-sm">
+                  <div>العربي</div>
+                  <div>التبسي</div>
+                </div>
+              </div>
             </div>
-            <div className="space-y-0.5">
-              <h1 className="text-2xl font-extrabold font-cairo tracking-tight text-auth-hero-foreground">
-                همزة وصل
-              </h1>
-              <p className="text-xs sm:text-sm font-tajawal text-auth-hero-muted">
-                بوابة الأولياء لمتابعة المسار المدرسي للأبناء
-              </p>
-            </div>
+            <p className="text-xs sm:text-sm font-tajawal text-auth-hero-muted">
+              بوابة الأولياء لمتابعة المسار المدرسي للأبناء
+            </p>
           </div>
         </header>
 
