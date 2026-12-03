@@ -78,7 +78,10 @@ const ParentAuth = ({ initialTab = "login" }: ParentAuthProps) => {
   };
 
   return (
-    <div className="parent-premium premium-auth min-h-dvh w-full flex flex-col md:items-center md:justify-center md:p-6 bg-background overflow-x-clip">
+    <div
+      className="parent-premium premium-auth min-h-dvh w-full flex flex-col md:items-center md:justify-center md:p-6 bg-background overflow-x-clip"
+      style={{ "--premium-button-ornament": `url(${headerOrnamentAsset.url})` } as CSSProperties}
+    >
       <div className="premium-auth-shell w-full flex-1 flex flex-col md:flex-none md:max-w-[440px] md:rounded-[2rem] md:overflow-hidden md:border md:border-border/60 bg-card">
         {/* Branded Native App Header */}
         <header className="auth-hero-surface premium-auth-header relative px-6 pt-6 pb-10 md:pt-8 md:pb-11 text-center overflow-hidden">
