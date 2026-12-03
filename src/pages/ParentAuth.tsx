@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import type { CSSProperties } from "react";
 import { useNavigate } from "react-router-dom";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { LogIn, UserRoundPlus, ShieldCheck } from "lucide-react";
@@ -8,6 +9,7 @@ import { useAppVersion } from "@/hooks/useAppVersion";
 import { lightHaptic } from "@/utils/haptics";
 import { ParentLoginForm } from "@/components/auth/ParentLoginForm";
 import { ParentRegisterForm } from "@/components/auth/ParentRegisterForm";
+import headerOrnamentAsset from "@/assets/header-ornament.jpg.asset.json";
 
 type AuthTab = "login" | "register";
 
@@ -80,7 +82,11 @@ const ParentAuth = ({ initialTab = "login" }: ParentAuthProps) => {
       <div className="premium-auth-shell w-full flex-1 flex flex-col md:flex-none md:max-w-[440px] md:rounded-[2rem] md:overflow-hidden md:border md:border-border/60 bg-card">
         {/* Branded Native App Header */}
         <header className="auth-hero-surface premium-auth-header relative px-6 pt-6 pb-10 md:pt-8 md:pb-11 text-center overflow-hidden">
-          <div className="premium-header-lines pointer-events-none absolute inset-0" aria-hidden="true" />
+          <div
+            className="premium-header-ornament pointer-events-none absolute inset-0"
+            aria-hidden="true"
+            style={{ "--premium-header-ornament": `url(${headerOrnamentAsset.url})` } as CSSProperties}
+          />
 
           <div className="relative z-10 flex flex-col items-center gap-2">
             <div className="relative h-24 w-full max-w-[16rem] flex items-center justify-center">

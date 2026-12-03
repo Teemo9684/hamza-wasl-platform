@@ -1286,6 +1286,18 @@
 .premium-auth-shell { box-shadow: var(--premium-shell-shadow); }
 .premium-auth-header { border-bottom: 1px solid hsl(var(--accent) / 0.4); }
 .premium-header-lines { background-image: var(--premium-header-texture); }
+.premium-auth-header { isolation: isolate; }
+.premium-header-ornament {
+  background-image: var(--premium-header-ornament, none);
+  background-size: cover;
+  background-position: center 36%;
+  background-repeat: no-repeat;
+  opacity: 0.38;
+  mix-blend-mode: soft-light;
+  filter: saturate(0.8) contrast(1.04);
+  -webkit-mask-image: radial-gradient(120% 130% at 50% 40%, transparent 0 34%, rgba(0, 0, 0, 0.4) 60%, rgba(0, 0, 0, 0.9) 88%);
+  mask-image: radial-gradient(120% 130% at 50% 40%, transparent 0 34%, rgba(0, 0, 0, 0.4) 60%, rgba(0, 0, 0, 0.9) 88%);
+}
 .premium-brand-rule {
   width: 44px;
   height: 2px;
