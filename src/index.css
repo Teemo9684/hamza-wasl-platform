@@ -1297,7 +1297,16 @@
   padding-top: max(12px, env(safe-area-inset-top));
   padding-bottom: 28px;
 }
-.parent-premium .premium-auth-logo { height: 80px; }
+.parent-premium .premium-auth-logo { height: 68px; }
+.parent-premium .premium-logo-text { font-size: 30px; line-height: 0.95; }
+.parent-premium .premium-auth-tagline {
+  font-size: clamp(10px, 3.05vw, 12px);
+  line-height: 1.3;
+  white-space: nowrap;
+}
+.parent-premium .premium-form-intro h2 { font-size: 20px; }
+.parent-premium .premium-form-intro p { font-size: 13px; }
+.parent-premium .premium-auth-sheet [role="tabpanel"] label { font-size: 13px; }
 .parent-premium .premium-auth-sheet {
   padding-top: 14px;
   padding-bottom: max(12px, env(safe-area-inset-bottom));
@@ -1324,7 +1333,7 @@
   .parent-premium .premium-auth-header { padding-bottom: 26px; }
   .parent-premium .premium-auth-sheet .auth-input { height: 44px; font-size: 16px; }
   .parent-premium .premium-auth-sheet .premium-action { height: 46px; }
-  .parent-premium .premium-auth-sheet [role="tabpanel"] label { display: block; line-height: 20px; }
+  .parent-premium .premium-auth-sheet [role="tabpanel"] label { display: block; line-height: 18px; font-size: 12.5px; }
   .parent-premium .premium-auth-content > * + * { margin-top: 10px; }
   .parent-premium .premium-form-intro { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
   .parent-premium .premium-form-intro h2 { font-size: 18px; }
@@ -1335,7 +1344,7 @@
 @media (max-height: 640px) {
   .parent-premium .premium-auth-header { padding-top: max(6px, env(safe-area-inset-top)); padding-bottom: 24px; }
   .parent-premium .premium-auth-logo { height: 60px; }
-  .parent-premium .premium-auth-logo .text-4xl { font-size: 30px; }
+  .parent-premium .premium-logo-text { font-size: 26px; }
   .parent-premium .premium-auth-header .premium-brand-rule { display: none; }
   .parent-premium .premium-auth-header > .relative { gap: 4px; }
   .parent-premium .premium-auth-sheet { padding-top: 10px; }

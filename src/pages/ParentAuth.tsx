@@ -92,7 +92,7 @@ const ParentAuth = ({ initialTab = "login" }: ParentAuthProps) => {
             <div className="premium-auth-logo relative h-24 w-full max-w-[16rem] flex items-center justify-center">
               {/* همزة وصل */}
               <div className="absolute inset-0 flex flex-col items-center justify-center magic-rotate-1">
-                <h1 className="text-4xl font-bold font-ruqaa leading-[0.95] text-auth-hero-foreground drop-shadow-sm">
+                <h1 className="premium-logo-text font-bold font-ruqaa text-auth-hero-foreground drop-shadow-sm">
                   <div>همزة</div>
                   <div>وصل</div>
                 </h1>
@@ -100,14 +100,14 @@ const ParentAuth = ({ initialTab = "login" }: ParentAuthProps) => {
 
               {/* العربي التبسي */}
               <div className="absolute inset-0 flex flex-col items-center justify-center magic-rotate-2" aria-hidden="true">
-                <div className="text-4xl font-bold font-ruqaa leading-[0.95] text-auth-hero-foreground drop-shadow-sm">
+                <div className="premium-logo-text font-bold font-ruqaa text-auth-hero-foreground drop-shadow-sm">
                   <div>العربي</div>
                   <div>التبسي</div>
                 </div>
               </div>
             </div>
             <div className="premium-brand-rule" aria-hidden="true" />
-            <p className="px-4 text-xs sm:text-sm font-tajawal text-auth-hero-muted">
+            <p className="premium-auth-tagline px-2 font-tajawal text-auth-hero-muted">
               بوابة الأولياء لمتابعة المسار المدرسي للأبناء
             </p>
           </div>
