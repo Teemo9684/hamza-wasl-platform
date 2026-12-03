@@ -1425,21 +1425,22 @@
   box-shadow: var(--premium-action-shadow);
   transition: box-shadow 200ms ease, transform 200ms ease, filter 200ms ease;
 }
-/* Original header photograph repeated at a small scale inside parent actions. */
+/* Larger original floral reliefs frame the action, leaving its label untextured. */
 .parent-premium .premium-action::before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background-image: var(--premium-button-ornament, none);
-  background-repeat: repeat;
-  background-position: center 36%;
-  background-size: 96px auto;
+  background-image: var(--premium-button-ornament, none), var(--premium-button-ornament, none);
+  background-repeat: no-repeat;
+  background-position: left -18px top 28%, right -18px top 28%;
+  background-size: 160px auto;
   mix-blend-mode: screen;
-  opacity: 0.65;
-  -webkit-mask-image: linear-gradient(90deg, hsl(0 0% 0%) 0%, hsl(0 0% 0% / 0.3) 32%, hsl(0 0% 0% / 0.3) 68%, hsl(0 0% 0%) 100%);
-  mask-image: linear-gradient(90deg, hsl(0 0% 0%) 0%, hsl(0 0% 0% / 0.3) 32%, hsl(0 0% 0% / 0.3) 68%, hsl(0 0% 0%) 100%);
+  filter: saturate(1.2) contrast(1.3);
+  opacity: 0.85;
+  -webkit-mask-image: linear-gradient(90deg, hsl(0 0% 0%) 0%, hsl(0 0% 0% / 0.85) 12%, transparent 32%, transparent 68%, hsl(0 0% 0% / 0.85) 88%, hsl(0 0% 0%) 100%);
+  mask-image: linear-gradient(90deg, hsl(0 0% 0%) 0%, hsl(0 0% 0% / 0.85) 12%, transparent 32%, transparent 68%, hsl(0 0% 0% / 0.85) 88%, hsl(0 0% 0%) 100%);
 }
 
 .premium-action::after {
