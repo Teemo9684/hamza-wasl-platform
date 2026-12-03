@@ -122,3 +122,11 @@ The original landing-page rotating Ruqaa wordmark switches between «همزة و
 ## 1.0.17 restore original white Ruqaa wordmark
 
 At the owner's request, revert exclusively the chrome effect introduced in v1.0.16. Restore the exact original white Ruqaa text for the alternating «همزة وصل» / «العربي التبسي» hero logo, retaining the original 6-second rotation, dimensions, layout, and all unrelated v1.0.15 improvements. Chrome CSS and styling have been removed, and parent build verification passed. Parent OTA test channel only; no database changes.
+
+## 1.0.18 latest Lovable integration (December 3, 2026)
+
+Owner-requested test update from the latest Lovable project on main (f167681e3576ec0d7052f6e77aea360aacb1da7e). The independent parent-only application now incorporates the redesigned premium green/gold parent authentication screen, compact rotating Arabic logo, header ornament styles, new login/register tabs, updated parent password-reset route, form validation and premium dashboard surface. The standalone Android FCM/OTA pipeline, app ID, parent/teacher/admin audience guards and independent source branches stay unchanged.
+
+Security compatibility: the new registration flow retains national-school-ID metadata, checks for an authenticated session before pre-approval linking and requires school verification; pending linkage is completed on confirmed login. Old RLS policy changes are not undone. This is a **private parent test** release, not an official school rollout. Do not merge the entire Lovable main branch into the parent branch automatically.
+
+Backup: backup/parents-before-lovable-dec03 (prior v1.0.17 source). The latest Lovable asset metadata is carried over; image ornaments require an end-to-end Android rendering check.
