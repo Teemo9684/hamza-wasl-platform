@@ -24,6 +24,7 @@ import Register from "./pages/Register";
 import RegisterParent from "./pages/RegisterParent";
 import RegisterTeacher from "./pages/RegisterTeacher";
 import LoginParent from "./pages/LoginParent";
+import ParentAuth from "./pages/ParentAuth";
 import LoginTeacher from "./pages/LoginTeacher";
 import LoginAdmin from "./pages/LoginAdmin";
 import DashboardAdmin from "./pages/DashboardAdmin";
@@ -59,11 +60,11 @@ const AnimatedRoutes = () => {
   
   return (
     <Routes location={location}>
-      <Route path="/" element={<PageTransition><Index key={APP_AUDIENCE === "parent" ? "parent-home" : "combined-home"} /></PageTransition>} />
+      <Route path="/" element={<PageTransition>{APP_AUDIENCE === "parent" ? <ParentAuth initialTab="login" /> : <Index key="combined-home" />}</PageTransition>} />
       {APP_AUDIENCE === "combined" && <Route path="/register" element={<PageTransition><Register /></PageTransition>} />}
-      {isAudienceEnabled("parent") && <Route path="/register/parent" element={<PageTransition><RegisterParent /></PageTransition>} />}
+      {isAudienceEnabled("parent") && <Route path="/register/parent" element={<PageTransition>{APP_AUDIENCE === "parent" ? <ParentAuth initialTab="register" /> : <RegisterParent />}</PageTransition>} />}
       {APP_AUDIENCE === "combined" && <Route path="/register/teacher" element={<PageTransition><RegisterTeacher /></PageTransition>} />}
-      {isAudienceEnabled("parent") && <Route path="/login/parent" element={<PageTransition>{APP_AUDIENCE === "parent" ? <Index key="parent-login" /> : <LoginParent />}</PageTransition>} />}
+      {isAudienceEnabled("parent") && <Route path="/login/parent" element={<PageTransition>{APP_AUDIENCE === "parent" ? <ParentAuth initialTab="login" /> : <LoginParent />}</PageTransition>} />}
       {isAudienceEnabled("teacher") && <Route path="/login/teacher" element={<PageTransition><LoginTeacher /></PageTransition>} />}
       {isAudienceEnabled("admin") && <Route path="/login/admin" element={<PageTransition><LoginAdmin /></PageTransition>} />}
       
