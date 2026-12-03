@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { LogIn, UserRoundPlus, ShieldCheck } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 import { useAppVersion } from "@/hooks/useAppVersion";
 import { lightHaptic } from "@/utils/haptics";
@@ -15,6 +17,7 @@ interface ParentAuthProps {
 
 const ParentAuth = ({ initialTab = "login" }: ParentAuthProps) => {
   const navigate = useNavigate();
+  const reducedMotion = useReducedMotion();
   const { version } = useAppVersion();
   const [activeTab, setActiveTab] = useState<AuthTab>(initialTab);
   const [prefilledEmail, setPrefilledEmail] = useState<string | undefined>(undefined);
@@ -73,12 +76,11 @@ const ParentAuth = ({ initialTab = "login" }: ParentAuthProps) => {
   };
 
   return (
-    <div className="min-h-dvh w-full flex flex-col md:items-center md:justify-center md:p-6 bg-background overflow-x-clip">
-      <div className="w-full flex-1 flex flex-col md:flex-none md:max-w-[440px] md:rounded-[2rem] md:overflow-hidden md:shadow-2xl md:border md:border-border/60 bg-card">
+    <div className="parent-premium premium-auth min-h-dvh w-full flex flex-col md:items-center md:justify-center md:p-6 bg-background overflow-x-clip">
+      <div className="premium-auth-shell w-full flex-1 flex flex-col md:flex-none md:max-w-[440px] md:rounded-[2rem] md:overflow-hidden md:border md:border-border/60 bg-card">
         {/* Branded Native App Header */}
-        <header className="auth-hero-surface relative px-6 pt-6 pb-10 md:pt-8 md:pb-11 text-center overflow-hidden">
-          <div className="pointer-events-none absolute -top-16 -right-16 w-48 h-48 rounded-full bg-secondary/25 blur-3xl" />
-          <div className="pointer-events-none absolute -bottom-16 -left-16 w-48 h-48 rounded-full bg-accent/25 blur-3xl" />
+        <header className="auth-hero-surface premium-auth-header relative px-6 pt-6 pb-10 md:pt-8 md:pb-11 text-center overflow-hidden">
+          <div className="premium-header-lines pointer-events-none absolute inset-0" aria-hidden="true" />
 
           <div className="relative z-10 flex flex-col items-center gap-2">
             <div className="relative h-24 w-full max-w-[16rem] flex items-center justify-center">
@@ -98,6 +100,7 @@ const ParentAuth = ({ initialTab = "login" }: ParentAuthProps) => {
                 </div>
               </div>
             </div>
+            <div className="premium-brand-rule" aria-hidden="true" />
             <p className="px-4 text-xs sm:text-sm font-tajawal text-auth-hero-muted">
               بوابة الأولياء لمتابعة المسار المدرسي للأبناء
             </p>
@@ -105,23 +108,24 @@ const ParentAuth = ({ initialTab = "login" }: ParentAuthProps) => {
         </header>
 
         {/* Overlapping Elevated Form Sheet */}
-        <main className="auth-sheet relative z-20 -mt-5 flex-1 rounded-t-[1.75rem] px-5 pt-5 pb-6 sm:px-7 flex flex-col justify-between">
+        <main className="auth-sheet premium-auth-sheet relative z-20 -mt-5 flex-1 rounded-t-[1.75rem] px-5 pt-5 pb-6 sm:px-7 flex flex-col justify-between">
           <div className="space-y-5">
             {/* Segmented Pill Tabs */}
             <div
               role="tablist"
               aria-label="خيارات الدخول والتسجيل"
-              className="grid grid-cols-2 p-1 rounded-2xl bg-tab-track border border-border/50"
+              className="premium-tabs grid grid-cols-2 p-1 rounded-2xl bg-tab-track border border-border/50"
             >
               {(
                 [
-                  { id: "login" as const, label: "تسجيل الدخول" },
-                  { id: "register" as const, label: "حساب جديد" },
+                  { id: "login" as const, label: "تسجيل الدخول", icon: LogIn },
+                  { id: "register" as const, label: "حساب جديد", icon: UserRoundPlus },
                 ]
               ).map((tab) => {
                 const isActive = activeTab === tab.id;
                 return (
-                  <button
+                  <Button
+                    variant="parent-tab"
                     key={tab.id}
                     type="button"
                     role="tab"
@@ -134,14 +138,20 @@ const ParentAuth = ({ initialTab = "login" }: ParentAuthProps) => {
                     {isActive && (
                       <motion.span
                         layoutId="parentAuthTabPill"
-                        transition={{ type: "spring", stiffness: 420, damping: 32 }}
-                        className="absolute inset-0 rounded-xl bg-tab-active shadow-sm -z-10"
+                        transition={reducedMotion ? { duration: 0 } : { type: "spring", stiffness: 420, damping: 32 }}
+                        className="premium-tab-active absolute inset-0 rounded-xl bg-tab-active -z-10"
                       />
                     )}
+                    <tab.icon className="h-4 w-4" strokeWidth={1.8} />
                     {tab.label}
-                  </button>
+                  </Button>
                 );
               })}
+            </div>
+
+            <div className="premium-form-intro space-y-1">
+              <h2 className="text-xl font-bold text-foreground">{activeTab === "login" ? "أهلاً بعودتك" : "أهلاً بك في همزة وصل"}</h2>
+              <p className="text-sm font-tajawal text-muted-foreground">{activeTab === "login" ? "قريب من أبنائك، في كل خطوة." : "خطوة جديدة لمتابعة مسار أبنائك."}</p>
             </div>
 
             {/* Animated Form Content */}
@@ -150,10 +160,10 @@ const ParentAuth = ({ initialTab = "login" }: ParentAuthProps) => {
                 <motion.div
                   key="login-tab"
                   role="tabpanel"
-                  initial={{ opacity: 0, y: 10 }}
+                  initial={{ opacity: 0, y: reducedMotion ? 0 : 10 }}
                   animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -10 }}
-                  transition={{ duration: 0.2 }}
+                  exit={{ opacity: 0, y: reducedMotion ? 0 : -10 }}
+                  transition={{ duration: reducedMotion ? 0 : 0.2 }}
                 >
                   <ParentLoginForm prefilledEmail={prefilledEmail} />
                 </motion.div>
@@ -161,10 +171,10 @@ const ParentAuth = ({ initialTab = "login" }: ParentAuthProps) => {
                 <motion.div
                   key="register-tab"
                   role="tabpanel"
-                  initial={{ opacity: 0, y: 10 }}
+                  initial={{ opacity: 0, y: reducedMotion ? 0 : 10 }}
                   animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -10 }}
-                  transition={{ duration: 0.2 }}
+                  exit={{ opacity: 0, y: reducedMotion ? 0 : -10 }}
+                  transition={{ duration: reducedMotion ? 0 : 0.2 }}
                 >
                   <ParentRegisterForm onRegistered={handleRegistered} />
                 </motion.div>
@@ -172,7 +182,11 @@ const ParentAuth = ({ initialTab = "login" }: ParentAuthProps) => {
             </AnimatePresence>
           </div>
 
-          <footer className="pt-6 text-center">
+          <footer className="pt-6 text-center space-y-3">
+            <div className="flex items-center justify-center gap-1.5 text-xs font-tajawal text-muted-foreground">
+              <ShieldCheck className="h-4 w-4 text-primary" strokeWidth={1.7} />
+              <span>همزة وصل · بوابة الأولياء</span>
+            </div>
             <p className="text-[11px] font-cairo text-muted-foreground/80">
               المدرسة الابتدائية العربي التبسي {version ? `· الإصدار ${version}` : ""}
             </p>

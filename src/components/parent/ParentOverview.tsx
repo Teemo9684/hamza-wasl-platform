@@ -46,10 +46,10 @@ export const ParentOverview = ({
 
       <AnimatedItem className="grid gap-3 md:gap-6 grid-cols-2">
         <AnimatedCard>
-          <Card className="border-primary/20">
+          <Card className="premium-stat-card border-primary/20">
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-1 md:pb-2 p-3 md:p-6">
               <CardTitle className="text-xs md:text-sm font-medium">عدد الأبناء</CardTitle>
-              <div className="w-8 h-8 md:w-10 md:h-10 rounded-full bg-primary/10 flex items-center justify-center">
+              <div className="premium-icon-tile w-9 h-9 md:w-11 md:h-11 rounded-xl bg-primary/10 flex items-center justify-center">
                 <Users className="h-4 w-4 md:h-5 md:w-5 text-primary" />
               </div>
             </CardHeader>
@@ -60,11 +60,11 @@ export const ParentOverview = ({
         </AnimatedCard>
 
         <AnimatedCard>
-          <Card className="border-primary/20">
+          <Card className="premium-stat-card premium-stat-success border-success/20">
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-1 md:pb-2 p-3 md:p-6">
               <CardTitle className="text-xs md:text-sm font-medium">نسبة الحضور</CardTitle>
-              <div className="w-8 h-8 md:w-10 md:h-10 rounded-full bg-primary/10 flex items-center justify-center">
-                <Calendar className="h-4 w-4 md:h-5 md:w-5 text-primary" />
+              <div className="premium-icon-tile w-9 h-9 md:w-11 md:h-11 rounded-xl bg-success/10 flex items-center justify-center">
+                <Calendar className="h-4 w-4 md:h-5 md:w-5 text-success" />
               </div>
             </CardHeader>
             <CardContent className="p-3 md:p-6 pt-0">

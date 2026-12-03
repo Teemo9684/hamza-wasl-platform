@@ -277,7 +277,8 @@ export const ParentRegisterForm = ({ onRegistered }: ParentRegisterFormProps) =>
             <Button
               type="button"
               onClick={handleNextStep}
-              className="w-full h-12 rounded-2xl bg-gradient-primary text-primary-foreground font-cairo text-base font-bold shadow-lg shadow-primary/25 hover:opacity-95"
+              variant="premium"
+              className="w-full h-[52px] rounded-2xl font-cairo text-base"
             >
               <span className="flex items-center gap-2">
                 متابعة لربط التلميذ
@@ -453,7 +454,8 @@ export const ParentRegisterForm = ({ onRegistered }: ParentRegisterFormProps) =>
               <Button
                 type="submit"
                 disabled={isLoading || !passwordsMatch || passwordStrength.strength === "weak"}
-                className="flex-1 h-12 rounded-2xl bg-gradient-primary text-primary-foreground font-cairo text-base font-bold shadow-lg shadow-primary/25 hover:opacity-95"
+                variant="premium"
+                className="flex-1 h-[52px] rounded-2xl font-cairo text-base"
               >
                 {isLoading ? (
                   <span className="flex items-center gap-2">

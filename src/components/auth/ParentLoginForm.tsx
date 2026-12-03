@@ -177,14 +177,16 @@ export const ParentLoginForm = ({ prefilledEmail }: ParentLoginFormProps) => {
             className="auth-input pr-11 pl-11"
             required
           />
-          <button
+          <Button
+            variant="ghost"
+            size="icon"
             type="button"
             onClick={() => setShowPassword((prev) => !prev)}
             aria-label={showPassword ? "إخفاء كلمة المرور" : "إظهار كلمة المرور"}
-            className="absolute left-3.5 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition-colors p-1"
+            className="absolute left-2 top-1/2 -translate-y-1/2 h-9 w-9 rounded-xl text-muted-foreground hover:text-primary transition-colors p-1"
           >
             {showPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
-          </button>
+          </Button>
         </div>
       </div>
 
@@ -202,12 +204,13 @@ export const ParentLoginForm = ({ prefilledEmail }: ParentLoginFormProps) => {
 
         <Dialog open={isResetDialogOpen} onOpenChange={setIsResetDialogOpen}>
           <DialogTrigger asChild>
-            <button
+            <Button
+              variant="link"
               type="button"
-              className="text-sm font-semibold text-primary hover:text-primary-dark transition-colors font-cairo"
+              className="h-auto p-0 text-xs sm:text-sm font-semibold text-primary transition-colors font-cairo"
             >
               نسيت كلمة المرور؟
-            </button>
+            </Button>
           </DialogTrigger>
           <DialogContent className="rounded-3xl max-w-sm">
             <DialogHeader className="text-right">
@@ -239,9 +242,10 @@ export const ParentLoginForm = ({ prefilledEmail }: ParentLoginFormProps) => {
       </div>
 
       <Button
+        variant="premium"
         type="submit"
         disabled={isLoading}
-        className="w-full h-12 rounded-2xl bg-gradient-primary text-primary-foreground font-cairo text-base font-bold shadow-lg shadow-primary/25 hover:opacity-95 active:scale-[0.99] transition-all mt-2"
+        className="w-full h-[52px] rounded-2xl font-cairo text-base mt-2"
       >
         {isLoading ? (
           <span className="flex items-center gap-2">

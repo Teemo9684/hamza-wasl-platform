@@ -201,7 +201,7 @@ export const ParentDashboardLayout = () => {
 
   return (
     <ParentDashboardContext.Provider value={contextValue}>
-      <div className="min-h-screen flex flex-col w-full overflow-x-clip pt-[env(safe-area-inset-top)]">
+      <div className="parent-premium premium-dashboard min-h-screen flex flex-col w-full overflow-x-clip pt-[env(safe-area-inset-top)]">
         {/* شريط الأخبار الثابت */}
         {hasNews && (
           <div className="fixed top-[env(safe-area-inset-top)] left-0 right-0 z-50">
@@ -211,7 +211,7 @@ export const ParentDashboardLayout = () => {
         
         {/* الهيدر الثابت */}
         <div 
-          className="fixed left-0 right-0 z-40 bg-background/98 backdrop-blur-xl border-b shadow-[0_4px_20px_rgba(0,0,0,0.08)]"
+          className="premium-dashboard-header fixed left-0 right-0 z-40 bg-card/95 backdrop-blur-xl border-b"
           style={{ top: `calc(env(safe-area-inset-top) + ${hasNews ? tickerHeight : 0}px)` }}
         >
           <header>
@@ -238,7 +238,7 @@ export const ParentDashboardLayout = () => {
         <div style={{ height: (hasNews ? tickerHeight : 0) + headerHeight }} />
 
         {/* المحتوى الرئيسي */}
-        <main className="flex-1 p-3 md:p-4 pb-36 md:pb-40 w-full">
+        <main className="flex-1 p-4 md:p-6 pb-36 md:pb-40 w-full">
           <div className="max-w-6xl mx-auto w-full">
             <Outlet />
           </div>

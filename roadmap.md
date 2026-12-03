@@ -12,3 +12,9 @@
 - [x] Authorize the specific admin account and collect its new password securely.
 - [x] Reset only that account and verify password authentication and the admin dashboard (no runtime errors).
 - [x] Remove the temporary recovery function and secret.
+
+# Parent premium presentation
+
+- [x] Refine parent login and registration surfaces, typography, icons and transitions.
+- [x] Apply coordinated parent dashboard cards and navigation styling without changing behavior.
+- [x] Verify phone and desktop auth presentation, tab interactions and reduced motion; authenticated dashboard presentation not exercised.
