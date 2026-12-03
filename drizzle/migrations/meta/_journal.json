@@ -8,6 +8,20 @@
       "when": 1795131932043,
       "tag": "0000_pilot_versions",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796263678274,
+      "tag": "0001_restrict_selected_countdown_and_schedule_reads",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796263689247,
+      "tag": "0002_match_schedule_file_paths_exactly",
+      "breakpoints": true
     }
   ]
 }

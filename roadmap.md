@@ -18,3 +18,9 @@
 - [x] Refine parent login and registration surfaces, typography, icons and transitions.
 - [x] Apply coordinated parent dashboard cards and navigation styling without changing behavior.
 - [x] Verify phone and desktop auth presentation, tab interactions and reduced motion; authenticated dashboard presentation not exercised.
+
+# Selected security findings
+
+- [x] Restrict public countdown reads to enabled rows while preserving administrator access.
+- [x] Replace both open schedule-file read policies with account-scoped authorization.
+- [x] Run database regression tests (4 passed), confirm the three findings are absent on rescan, and update only their statuses.
