@@ -72,7 +72,7 @@ assert.ok(postersCarousel.includes("APP_AUDIENCE === 'parent' && typeof document
 assert.ok(postersCarousel.includes('aria-modal="true"'), 'Parent poster fullscreen preview must be identified as a dialog');
 const parentIndex = read('src/pages/Index.tsx');
 const backHandler = read('src/components/BackButtonHandler.tsx');
-assert.ok(app.includes('APP_AUDIENCE === "parent" ? <Index key="parent-login" /> : <LoginParent />'), 'Standalone parents login must reuse the landing-page card and news ticker');
+assert.ok(app.includes('APP_AUDIENCE === "parent" ? <ParentAuth initialTab="login" />'), 'Standalone parent must use the latest Lovable login');
 assert.ok(parentIndex.includes('location.pathname === "/login/parent"'), 'Parent login route must activate embedded login section');
 assert.ok(parentIndex.includes('loginSectionRef.current?.scrollIntoView({ behavior: "smooth"'), 'Parent card must keep its original smooth in-page scroll');
 assert.ok(!parentIndex.includes('navigate("/login/parent");'), 'Parent card must not open a separate login route');
@@ -83,5 +83,15 @@ assert.ok(parentIndex.includes('data.parentLoginOpen') || parentIndex.includes('
 
 assert.ok(parentIndex.includes('text-6xl font-bold text-white font-ruqaa leading-[0.9]'), 'Parent logo should retain its original white Ruqaa styling');
 assert.ok(!read('src/index.css').includes('parent-chrome-original-logo'), 'Rejected chrome effect must not remain');
+
+
+const premiumAuth = read('src/pages/ParentAuth.tsx');
+const premiumRegister = read('src/components/auth/ParentRegisterForm.tsx');
+const premiumLogin = read('src/components/auth/ParentLoginForm.tsx');
+assert.ok(premiumAuth.includes('premium-auth-shell') && premiumAuth.includes('premium-header-ornament'), 'Lovable December premium header and form should be present');
+assert.ok(premiumRegister.includes('national_school_id: formData.nationalSchoolId.trim()'), 'Secure student metadata must survive Lovable registration');
+assert.ok(premiumRegister.includes('if (data.session)'), 'Never attempt linking a pupil without a valid auth session');
+assert.ok(premiumLogin.includes('pendingLinkError'), 'Confirmed user must finish pending link before school approval');
+assert.ok(indexCss.includes('.parent-premium .premium-auth-header'), 'Premium design styles must be included');
 
 console.log('Parent isolation checks passed. These are source/build checks, not Android runtime or database RLS tests.');
