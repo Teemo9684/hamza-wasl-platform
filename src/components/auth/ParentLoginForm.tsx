@@ -65,6 +65,22 @@ export const ParentLoginForm = ({ prefilledEmail }: ParentLoginFormProps) => {
       if (error) throw error;
 
       if (data.user) {
+        // Finish a verified-email pending first-child link before admin review.
+        // The database permits this only while the account is unapproved.
+        const schoolId = data.user.user_metadata?.national_school_id;
+        if (typeof schoolId === "string" && /^[0-9]{16}$/.test(schoolId)) {
+          const { data: pendingProfile } = await supabase.from("profiles")
+            .select("is_approved").eq("id", data.user.id).maybeSingle();
+          if (pendingProfile && !pendingProfile.is_approved) {
+            const { error: pendingLinkError } = await supabase.rpc("link_parent_to_student", {
+              _parent_id: data.user.id,
+              _national_school_id: schoolId,
+            });
+            if (pendingLinkError) {
+              showWarning("الربط قيد المراجعة", "اطلب من الإدارة مراجعة الرقم المدرسي قبل اعتماد الحساب.");
+            }
+          }
+        }
         const { data: profileData, error: profileError } = await supabase
           .from("profiles")
           .select("is_approved")
