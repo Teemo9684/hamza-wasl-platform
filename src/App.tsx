@@ -58,6 +58,7 @@ const AnimatedRoutes = () => {
   return (
     <Routes location={location}>
       <Route path="/" element={<PageTransition><ParentAuth initialTab="login" /></PageTransition>} />
+      <Route path="/index" element={<PageTransition><ParentAuth initialTab="login" /></PageTransition>} />
       <Route path="/register" element={<PageTransition><Register /></PageTransition>} />
       <Route path="/register/parent" element={<PageTransition><ParentAuth initialTab="register" /></PageTransition>} />
       <Route path="/register/teacher" element={<PageTransition><RegisterTeacher /></PageTransition>} />
