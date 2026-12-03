@@ -89,7 +89,7 @@ const ParentAuth = ({ initialTab = "login" }: ParentAuthProps) => {
           />
 
           <div className="relative z-10 flex flex-col items-center gap-2">
-            <div className="relative h-24 w-full max-w-[16rem] flex items-center justify-center">
+            <div className="premium-auth-logo relative h-24 w-full max-w-[16rem] flex items-center justify-center">
               {/* همزة وصل */}
               <div className="absolute inset-0 flex flex-col items-center justify-center magic-rotate-1">
                 <h1 className="text-4xl font-bold font-ruqaa leading-[0.95] text-auth-hero-foreground drop-shadow-sm">
@@ -115,7 +115,7 @@ const ParentAuth = ({ initialTab = "login" }: ParentAuthProps) => {
 
         {/* Overlapping Elevated Form Sheet */}
         <main className="auth-sheet premium-auth-sheet relative z-20 -mt-5 flex-1 rounded-t-[1.75rem] px-5 pt-5 pb-6 sm:px-7 flex flex-col justify-between">
-          <div className="space-y-5">
+          <div className="premium-auth-content">
             {/* Segmented Pill Tabs */}
             <div
               role="tablist"
@@ -155,7 +155,7 @@ const ParentAuth = ({ initialTab = "login" }: ParentAuthProps) => {
               })}
             </div>
 
-            <div className="premium-form-intro space-y-1">
+            <div className="premium-form-intro">
               <h2 className="text-xl font-bold text-foreground">{activeTab === "login" ? "أهلاً بعودتك" : "أهلاً بك في همزة وصل"}</h2>
               <p className="text-sm font-tajawal text-muted-foreground">{activeTab === "login" ? "قريب من أبنائك، في كل خطوة." : "خطوة جديدة لمتابعة مسار أبنائك."}</p>
             </div>
@@ -188,7 +188,7 @@ const ParentAuth = ({ initialTab = "login" }: ParentAuthProps) => {
             </AnimatePresence>
           </div>
 
-          <footer className="pt-6 text-center space-y-3">
+          <footer className="premium-auth-footer pt-6 text-center space-y-3">
             <div className="flex items-center justify-center gap-1.5 text-xs font-tajawal text-muted-foreground">
               <ShieldCheck className="h-4 w-4 text-primary" strokeWidth={1.7} />
               <span>همزة وصل · بوابة الأولياء</span>
