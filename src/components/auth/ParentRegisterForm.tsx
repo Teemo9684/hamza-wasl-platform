@@ -148,13 +148,13 @@ export const ParentRegisterForm = ({ onRegistered }: ParentRegisterFormProps) =>
         return;
       }
 
-      const studentName = studentCheck[0]?.student_name ?? "";
+      // Never disclose pupil identity from a pre-registration school number check.
 
       const { data, error } = await supabase.auth.signUp({
         email: formData.email.trim(),
         password: formData.password,
         options: {
-          data: { full_name: formData.fullName.trim(), phone: formData.phone.trim() },
+          data: { full_name: formData.fullName.trim(), phone: formData.phone.trim(), national_school_id: formData.nationalSchoolId.trim() },
           emailRedirectTo: `${window.location.origin}/dashboard/parent`,
         },
       });
@@ -162,20 +162,21 @@ export const ParentRegisterForm = ({ onRegistered }: ParentRegisterFormProps) =>
       if (error) throw error;
 
       if (data.user) {
-        const { error: linkError } = await supabase.rpc("link_parent_to_student", {
-          _parent_id: data.user.id,
-          _national_school_id: formData.nationalSchoolId.trim(),
-        });
-
-        if (linkError) {
-          const info = getArabicRegistrationError(linkError);
-          showError(info.title, info.description);
-          return;
+        // A new account might require email confirmation before the service
+        // issues a session. Never attempt a privileged link without a session.
+        // The school must verify parentage before approving either way.
+        if (data.session) {
+          const { error: linkError } = await supabase.rpc("link_parent_to_student", {
+            _parent_id: data.user.id,
+            _national_school_id: formData.nationalSchoolId.trim(),
+          });
+          if (linkError) {
+            showWarning("ربط التلميذ قيد المراجعة", "يرجى التواصل مع إدارة المدرسة للتحقق من الرقم المدرسي.");
+          }
         }
-
         showSuccess(
-          "تم إنشاء الحساب بنجاح",
-          `تم ربط حسابك بالتلميذ "${studentName}". يمكنك الدخول فور اعتماد الإدارة.`
+          "تم استقبال التسجيل",
+          "تحقق من بريدك الإلكتروني عند الحاجة. ستراجع إدارة المدرسة صلة القرابة قبل اعتماد الحساب وربط التلميذ."
         );
         onRegistered(formData.email.trim());
       }
