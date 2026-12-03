@@ -81,10 +81,10 @@ const ParentAuth = ({ initialTab = "login" }: ParentAuthProps) => {
           <div className="pointer-events-none absolute -bottom-16 -left-16 w-48 h-48 rounded-full bg-accent/25 blur-3xl" />
 
           <div className="relative z-10 flex flex-col items-center gap-2">
-            <div className="relative h-28 w-full flex items-center justify-center">
+            <div className="relative h-24 w-full max-w-[16rem] flex items-center justify-center">
               {/* همزة وصل */}
               <div className="absolute inset-0 flex flex-col items-center justify-center magic-rotate-1">
-                <h1 className="text-5xl font-bold font-ruqaa leading-[0.95] text-auth-hero-foreground drop-shadow-sm">
+                <h1 className="text-4xl font-bold font-ruqaa leading-[0.95] text-auth-hero-foreground drop-shadow-sm">
                   <div>همزة</div>
                   <div>وصل</div>
                 </h1>
@@ -92,13 +92,13 @@ const ParentAuth = ({ initialTab = "login" }: ParentAuthProps) => {
 
               {/* العربي التبسي */}
               <div className="absolute inset-0 flex flex-col items-center justify-center magic-rotate-2" aria-hidden="true">
-                <div className="text-5xl font-bold font-ruqaa leading-[0.95] text-auth-hero-foreground drop-shadow-sm">
+                <div className="text-4xl font-bold font-ruqaa leading-[0.95] text-auth-hero-foreground drop-shadow-sm">
                   <div>العربي</div>
                   <div>التبسي</div>
                 </div>
               </div>
             </div>
-            <p className="text-xs sm:text-sm font-tajawal text-auth-hero-muted">
+            <p className="px-4 text-xs sm:text-sm font-tajawal text-auth-hero-muted">
               بوابة الأولياء لمتابعة المسار المدرسي للأبناء
             </p>
           </div>
